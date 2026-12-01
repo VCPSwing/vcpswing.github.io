@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BuyBeforeBreakout</title>
+<meta name="description" content="Risking big on leader stocks before they start trending." />
+<meta property="og:title" content="BuyBeforeBreakout" />
+<meta property="og:description" content="Risking big on leader stocks before they start trending." />
+<meta name="theme-color" content="#09090b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111113;
+    --surface-hover: #17171a;
+    --border: #232327;
+    --border-hover: #3a3a40;
+    --text: #fafafa;
+    --muted: #8e8e96;
+    --faint: #5c5c64;
+    --accent: #d4b47c;   /* restrained gold, used sparingly */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 64px 20px 40px;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(212,180,124,0.08), transparent 70%);
+  }
+  main { width: 100%; max-width: 440px; }
+
+  /* ---------- profile ---------- */
+  header { text-align: center; margin-bottom: 40px; }
+  .avatar {
+    width: 88px; height: 88px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(160deg, var(--accent), #3a3a40 70%);
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--surface);
+    display: grid; place-items: center;
+    font-size: 28px; font-weight: 600; letter-spacing: .02em;
+    color: var(--text);
+    overflow: hidden;
+  }
+  .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .role {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .bio { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 14px auto 0; max-width: 340px; }
+
+  /* ---------- sections ---------- */
+  .label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint);
+    margin: 0 4px 12px;
+  }
+  section + section { margin-top: 32px; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---------- link rows ---------- */
+  .link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: inherit; text-decoration: none;
+    transition: background .18s, border-color .18s, transform .18s;
+  }
+  .link:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: translateY(-1px); }
+  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ico {
+    flex: none;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: #1b1b1f;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .ico svg { width: 19px; height: 19px; }
+  .txt { flex: 1; min-width: 0; }
+  .t { font-size: 15px; font-weight: 600; }
+  .s { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .go { color: var(--faint); transition: color .18s, transform .18s; display: grid; }
+  .link:hover .go { color: var(--text); transform: translateX(2px); }
+
+  /* premium offers get a gold edge */
+  .link.premium { border-color: rgba(212,180,124,0.28); }
+  .link.premium .ico { color: var(--accent); border-color: rgba(212,180,124,0.28); background: rgba(212,180,124,0.06); }
+  .link.premium:hover { border-color: rgba(212,180,124,0.55); }
+  .badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    vertical-align: 2px;
+    color: #09090b; background: var(--accent);
+  }
+
+  footer {
+    margin-top: 48px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px; color: var(--faint); line-height: 1.7;
+  }
+
+  .fade { opacity: 0; transform: translateY(6px); animation: in .5s ease forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="fade">
+    <div class="avatar"><div class="avatar-inner" id="avatar"></div></div>
+    <h1 id="name"></h1>
+    <div class="role" id="role"></div>
+    <p class="bio" id="bio"></p>
+  </header>
+
+  <div id="sections"></div>
+
+  <footer class="fade" id="footer" style="animation-delay:.45s"></footer>
+</main>
+
+<script>
+/* ============================================================
+   ✏️  EDIT ONLY THIS SECTION
+   ============================================================ */
+const CONFIG = {
+  name: "BuyBeforeBreakout",
+  role: "VCPSwing / Swing Momentum Trader",
+  bio: "Risking big on leader stocks before they start trending.",
+  avatar: "",   // e.g. "logo.png" (upload the image to the repo). Empty = initials.
+
+  sections: [
+    {
+      label: "Follow",
+      links: [
+        { icon: "youtube", title: "YouTube", sub: "@VCPSwing", url: "https://www.youtube.com/@VCPSwing" },
+        { icon: "x",       title: "X",       sub: "@VCPSwing", url: "https://x.com/VCPSwing" },
+      ],
+    },
+    {
+      label: "Work with me",
+      links: [
+        { icon: "crown", title: "Buy Course", sub: "Get access to 6 months of Membership group", url: "https://superprofile.bio/course/c7f8cdb7-eaf4-42fc-9497-290a246b06c2", premium: true },
+        { icon: "crown", title: "Membership", sub: "Exclusive content & community perks", url: "https://cosmofeed.com/vig/6b0a66d2e661de00075bd8ab", premium: true },
+        // { icon: "user", title: "1:1 Mentorship", ... } — disabled for now
+      ],
+    },
+  ],
+
+  footer: "© 2026 BuyBeforeBreakout<br>Educational content only, not financial advice.",
+};
+/* ============================================================ */
+
+const ICONS = {
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/><path d="M5 21h14"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+};
+const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+document.title = CONFIG.name;
+document.getElementById("name").textContent = CONFIG.name;
+document.getElementById("role").textContent = CONFIG.role;
+document.getElementById("bio").textContent = CONFIG.bio;
+document.getElementById("footer").innerHTML = CONFIG.footer;
+
+const av = document.getElementById("avatar");
+if (CONFIG.avatar) av.innerHTML = `<img src="${esc(CONFIG.avatar)}" alt="${esc(CONFIG.name)}">`;
+else av.textContent = CONFIG.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
+let delay = 0.1;
+document.getElementById("sections").innerHTML = CONFIG.sections.map(sec => `
+  <section>
+    <div class="label fade" style="animation-delay:${(delay += .05).toFixed(2)}s">${esc(sec.label)}</div>
+    <div class="stack">
+      ${sec.links.map(l => `
+        <a class="link fade${l.premium ? " premium" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener"
+           style="animation-delay:${(delay += .06).toFixed(2)}s">
+          <span class="ico">${ICONS[l.icon] || ICONS.link}</span>
+          <span class="txt">
+            <div class="t">${esc(l.title)}${l.badge ? `<span class="badge">${esc(l.badge)}</span>` : ""}</div>
+            ${l.sub ? `<div class="s">${esc(l.sub)}</div>` : ""}
+          </span>
+          <span class="go">${ARROW}</span>
+        </a>`).join("")}
+    </div>
+  </section>`).join("");
+</script>
+</body>
+</html>
